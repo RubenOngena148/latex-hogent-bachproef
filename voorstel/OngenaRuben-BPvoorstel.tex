@@ -1,0 +1,54 @@
+%==============================================================================
+% Onderzoeksvoorstel bachelorproef - Ruben Ongena
+%==============================================================================
+% Gebaseerd op document class `hogent-article'
+% zie <https://github.com/HoGentTIN/latex-hogent-article>
+
+\documentclass{hogent-article}
+
+% Invoegen bibliografiebestand
+\addbibresource{voorstel.bib}
+
+% Informatie over de opleiding, het vak en soort opdracht
+\studyprogramme{Professionele bachelor toegepaste informatica}
+\course{Bachelorproef}
+\assignmenttype{Onderzoeksvoorstel}
+
+\academicyear{2026-2027}
+
+\title{Centraal beheerde netwerktoegang voor gebruikers en toestellen binnen Syntra Midden-Vlaanderen: een vergelijkende studie en proof of concept van netwerksegmentatie en Network Access Control}
+
+% TODO: controleer je e-mailadres
+\author{Ruben Ongena}
+\email{ruben.ongena@student.hogent.be}
+
+% TODO: vul naam, functie en e-mailadres van je co-promotor in
+\supervisor[Co-promotor]{D. van Windt (Syntra Midden-Vlaanderen, \href{mailto:darriyl.van.windt@syntra-mvl.be}{darriyl.van.windt@syntra-mvl.be})}
+
+\specialisation{Infrastructure \& cybersecurity engineer}
+\keywords{Network Access Control, IEEE 802.1X, netwerksegmentatie, captive portal, BYOD}
+
+\begin{document}
+
+\begin{abstract}
+  Steeds meer organisaties laten gebruikers met eigen toestellen op hun netwerk werken, wat de vraag oproept wie en wat er precies verbonden is. 
+  Bij Syntra Midden-Vlaanderen werken cursisten, lesgevers en bezoekers op meerdere campussen via één open netwerk zonder registratie of authenticatie. 
+  Hierdoor kan de IT-dienst gebruikers en toestellen niet herkennen, is er geen scheiding tussen gebruikersgroepen en kan misbruik niet herleid worden. 
+  Dit onderzoek beantwoordt de vraag hoe Syntra Midden-Vlaanderen over al haar campussen heen een centraal beheerde toegangscontrole kan invoeren, 
+  zodat gebruikers en toestellen geregistreerd en herkend worden en per gebruikersgroep de juiste netwerktoegang krijgen. 
+  Eerst wordt het huidige netwerk in kaart gebracht via interviews, configuratieanalyse en netwerkdiscovery. 
+  Daarna volgen een risicoanalyse en een nulmeting met vaste testscenario's. 
+  Vervolgens worden mogelijke oplossingen vergeleken in een gewogen beslissingsmatrix en worden één of meer geschikte oplossingen als proof of concept opgezet in een labo-omgeving en getest. 
+  Verwacht wordt dat een oplossing op basis van IEEE 802.1X met dynamische VLAN-toewijzing, aangevuld met een captive portal voor gasten, de beste balans biedt tussen beveiliging, centraal beheer en haalbaarheid. 
+  Indien dit bevestigd wordt, levert het onderzoek Syntra een onderbouwd advies en een uitrolplan op om netwerktoegang op alle campussen veilig en beheerbaar te regelen.
+\end{abstract}
+
+\tableofcontents
+
+% De hoofdtekst van het voorstel zit in een apart bestand, zodat het makkelijk
+% kan opgenomen worden in de bijlagen van de bachelorproef zelf.
+\input{voorstel-inhoud}
+
+\printbibliography[heading=bibintoc]
+
+\end{document}

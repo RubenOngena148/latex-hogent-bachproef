@@ -1,84 +1,186 @@
+% !TEX root = OngenaRuben-BPvoorstel.tex
 %---------- Inleiding ---------------------------------------------------------
-
-% TODO: Is dit voorstel gebaseerd op een paper van Research Methods die je
-% vorig jaar hebt ingediend? Heb je daarbij eventueel samengewerkt met een
-% andere student?
-% Zo ja, haal dan de tekst hieronder uit commentaar en pas aan.
-
-%\paragraph{Opmerking}
-
-% Dit voorstel is gebaseerd op het onderzoeksvoorstel dat werd geschreven in het
-% kader van het vak Research Methods dat ik (vorig/dit) academiejaar heb
-% uitgewerkt (met medesturent VOORNAAM NAAM als mede-auteur).
-% 
 
 \section{Inleiding}%
 \label{sec:inleiding}
 
-Waarover zal je bachelorproef gaan? Introduceer het thema en zorg dat volgende zaken zeker duidelijk aanwezig zijn:
+Syntra Midden-Vlaanderen is een opleidingsinstituut voor volwassenen dat op meerdere campussen ondernemers- en beroepsopleidingen organiseert. 
+Cursisten, lesgevers en bezoekers gebruiken er dagelijks het netwerk, vaak met hun eigen toestellen. 
+Lesgevers zijn daarbij niet altijd vaste personeelsleden, maar ook externe experten uit het werkveld.
+
+Momenteel werken al deze gebruikers op één open netwerk, zonder registratie of authenticatie. 
+Daardoor weet de IT-dienst niet welke gebruikers en toestellen verbonden zijn, 
+is er geen scheiding tussen gebruikersgroepen en kan bij misbruik of een beveiligingsincident niet achterhaald worden welk toestel of welke gebruiker betrokken was. 
+Bovendien is er weinig documentatie over de huidige opbouw van het netwerk. 
+Omdat Syntra Midden-Vlaanderen over meerdere campussen beschikt, moet een oplossing ook centraal beheerd kunnen worden.
+
+De doelgroep van dit onderzoek is de IT-dienst van Syntra Midden-Vlaanderen, 
+die verantwoordelijk is voor het beheer en de beveiliging van het netwerk op alle campussen.
+
+\subsection{Onderzoeksvraag}
+
+De centrale onderzoeksvraag luidt:
+
+\begin{quote}
+  \textit{Hoe kan Syntra Midden-Vlaanderen over al haar campussen heen een centraal beheerde toegangscontrole invoeren, 
+  zodat gebruikers en toestellen geregistreerd en herkend worden en per gebruikersgroep de juiste netwerktoegang krijgen?}
+\end{quote}
+
+\noindent Deze vraag wordt opgesplitst in de volgende deelvragen.
+
+\paragraph{Probleemdomein}
+\begin{enumerate}
+  \item Hoe is het netwerk van Syntra Midden-Vlaanderen momenteel opgebouwd (topologie, segmentatie, IP-plan) en welke gebruikersgroepen en toesteltypes maken er gebruik van?
+  \item Op welke manier krijgen gebruikers en toestellen vandaag toegang tot het netwerk, en welke identiteitsbronnen (bijvoorbeeld Active Directory of Entra ID) zijn per gebruikersgroep beschikbaar?
+  \item Welke beveiligingsrisico's en tekortkomingen komen naar voren uit een risicoanalyse van de huidige toegangscontrole?
+  \item Aan welke functionele en niet-functionele eisen moet een oplossing voldoen, met inbegrip van centraal beheer over meerdere campussen?
+\end{enumerate}
+
+\paragraph{Oplossingsdomein}
+\begin{enumerate}
+  \setcounter{enumi}{4}
+  \item Welke toegangscontrolemechanismen (zoals IEEE 802.1X en MAC-authenticatie) en welke Network Access Control-oplossingen zijn beschikbaar?
+  \item Welke oplossingen sluiten het best aan bij de opgestelde eisen, op basis van een gewogen beslissingsmatrix?
+  \item In welke mate voldoen de geselecteerde oplossingen, opgezet als proof of concept, aan de vooraf opgestelde succescriteria?
+\end{enumerate}
+
+\subsection{Onderzoeksdoelstelling}
+
+Het doel van dit onderzoek is Syntra Midden-Vlaanderen een onderbouwd advies te geven over de invoering van centraal beheerde netwerktoegangscontrole. Naast de bachelorproef bestaat het eindresultaat uit:
 
 \begin{itemize}
-  \item kaderen thema
-  \item de doelgroep
-  \item de probleemstelling en (centrale) onderzoeksvraag
-  \item de onderzoeksdoelstelling
+  \item een gedocumenteerd overzicht van het huidige netwerk (topologie, IP-plan, toesteloverzicht en toegangsmatrix);
+  \item een risicoanalyse en een nulmeting van de huidige situatie;
+  \item een vergelijkende studie van mogelijke oplossingen;
+  \item een proof of concept van de meest geschikte oplossingen in een labo-omgeving;
+  \item een advies met een uitrolplan voor alle campussen.
 \end{itemize}
 
-Denk er aan: een typische bachelorproef is \textit{toegepast onderzoek}, wat betekent dat je start vanuit een concrete probleemsituatie in bedrijfscontext, een \textbf{casus}. Het is belangrijk om je onderwerp goed af te bakenen: je gaat voor die \textit{ene specifieke probleemsituatie} op zoek naar een goede oplossing, op basis van de huidige kennis in het vakgebied.
+Het onderzoek wordt als geslaagd beschouwd wanneer de aanbevolen oplossing in de proof of concept aan alle succescriteria met prioriteit \textit{must} voldoet. 
+Deze succescriteria worden samen met de IT-dienst opgesteld; 
+voorbeelden zijn dat een onbekend toestel geen toegang krijgt tot interne subnetten en dat een gast geen interne servers kan bereiken.
 
-De doelgroep moet ook concreet en duidelijk zijn, dus geen algemene of vaag gedefinieerde groepen zoals \emph{bedrijven}, \emph{developers}, \emph{Vlamingen}, enz. Je richt je in elk geval op it-professionals, een bachelorproef is geen populariserende tekst. Eén specifiek bedrijf (die te maken hebben met een concrete probleemsituatie) is dus beter dan \emph{bedrijven} in het algemeen.
-
-Formuleer duidelijk de onderzoeksvraag! De begeleiders lezen nog steeds te veel voorstellen waarin we geen onderzoeksvraag terugvinden.
-
-Schrijf ook iets over de doelstelling. Wat zie je als het concrete eindresultaat van je onderzoek, naast de uitgeschreven scriptie? Is het een proof-of-concept, een rapport met aanbevelingen, \ldots Met welk eindresultaat kan je je bachelorproef als een succes beschouwen?
 
 %---------- Stand van zaken ---------------------------------------------------
 
 \section{Literatuurstudie}%
 \label{sec:literatuurstudie}
 
-Hier beschrijf je de \emph{state-of-the-art} rondom je gekozen onderzoeksdomein, d.w.z.\ een inleidende, doorlopende tekst over het onderzoeksdomein van je bachelorproef. Je steunt daarbij heel sterk op de professionele \emph{vakliteratuur}, en niet zozeer op populariserende teksten voor een breed publiek. Wat is de huidige stand van zaken in dit domein, en wat zijn nog eventuele open vragen (die misschien de aanleiding waren tot je onderzoeksvraag!)?
+\subsection{Risico's van open netwerken en eigen toestellen}
 
-Je mag de titel van deze sectie ook aanpassen (literatuurstudie, stand van zaken, enz.). Zijn er al gelijkaardige onderzoeken gevoerd? Wat concluderen ze? Wat is het verschil met jouw onderzoek?
+Wanneer gebruikers met eigen toestellen op het netwerk van een organisatie werken (\textit{Bring Your Own Device}, BYOD), ontstaan nieuwe beveiligingsrisico's. 
+In een systematische literatuurstudie van 38 artikelen stellen \textcite{Ratchford2022} vast dat netwerkbeveiliging, na beleid, het vaakst besproken BYOD-beveiligingsprobleem is. 
+Zij besluiten ook dat technische maatregelen alleen niet volstaan: beveiliging van BYOD-omgevingen vraagt een holistische aanpak waarin management, IT, gebruikers en het toestel zelf aan bod komen~\autocite{Ratchford2022}. 
+Dit is relevant voor Syntra Midden-Vlaanderen, waar het merendeel van de gebruikers met eigen toestellen werkt.
 
-Verwijs bij elke introductie van een term of bewering over het domein naar de vakliteratuur, bijvoorbeeld~\autocite{Hykes2013}! Denk zeker goed na welke werken je refereert en waarom.
+Het traditionele uitgangspunt dat toestellen binnen het eigen netwerk te vertrouwen zijn, wordt in de vakliteratuur steeds vaker in vraag gesteld. 
+Het zero-trustmodel gaat ervan uit dat er geen impliciet vertrouwen bestaat op basis van de netwerklocatie of de eigenaar van een toestel, en dat zowel gebruiker als toestel geauthenticeerd en geautoriseerd moeten worden~\autocite{Rose2020}. 
+Hoe zulke principes in de praktijk geïmplementeerd kunnen worden, wordt beschreven in een recente implementatiegids van NIST~\autocite{NIST2025}. 
+Een open netwerk zonder registratie staat haaks op dit principe.
 
-Draag zorg voor correcte literatuurverwijzingen! Een bronvermelding hoort thuis \emph{binnen} de zin waar je je op die bron baseert, dus niet er buiten! Maak meteen een verwijzing als je gebruik maakt van een bron. Doe dit dus \emph{niet} aan het einde van een lange paragraaf. Baseer nooit teveel aansluitende tekst op eenzelfde bron.
+\subsection{Toegangscontrole met IEEE 802.1X}
 
-Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle nodige info aanwezig is om de bron terug te vinden (zoals uitvoerig besproken in de lessen Research Methods).
+De standaard IEEE 802.1X definieert poortgebaseerde netwerktoegangscontrole: 
+een toestel krijgt pas toegang tot het netwerk nadat het zich via het Extensible Authentication Protocol (EAP) heeft geauthenticeerd bij een authenticatieserver, meestal een RADIUS-server~\autocite{Congdon2003}. 
+Na authenticatie kan de RADIUS-server het toestel dynamisch in een VLAN plaatsen dat overeenkomt met de rol van de gebruiker~\autocite{Congdon2003}. 
+Zo wordt authenticatie gecombineerd met segmentatie.
 
-% Voor literatuurverwijzingen zijn er twee belangrijke commando's:
-% \autocite{KEY} => (Auteur, jaartal) Gebruik dit als de naam van de auteur
-%   geen onderdeel is van de zin.
-% \textcite{KEY} => Auteur (jaartal)  Gebruik dit als de auteursnaam wel een
-%   functie heeft in de zin (bv. ``Uit onderzoek door Doll & Hill (1954) bleek
-%   ...'')
+\subsection{Captive portals}
 
-Je mag deze sectie nog verder onderverdelen in subsecties als dit de structuur van de tekst kan verduidelijken.
+Voor gasten en toestellen die geen 802.1X ondersteunen, wordt vaak een captive portal gebruikt: 
+een webpagina waarop de gebruiker zich registreert of de gebruiksvoorwaarden aanvaardt voordat hij toegang krijgt. 
+De IETF beschrijft in RFC~8952 een architectuur die de gebruikelijke problemen van captive portals probeert op te lossen~\autocite{Larose2020}. 
+Captive portals zijn echter niet zonder risico. 
+\textcite{Wang2023} tonen aan dat de mini-browsers waarmee besturingssystemen captive portals openen, kwetsbaar blijven voor bestaande aanvallen. 
+\textcite{Kimura2024} beschrijven bovendien een aanval waarbij de doorverwijzing na aanmelding op een captive portal misbruikt wordt om SSL/TLS uit te schakelen. 
+Een captive portal is daarom vooral geschikt voor gastentoegang en minder als enige beveiligingsmaatregel.
+
+\subsection{Network Access Control en herkenning van toestellen}
+
+Network Access Control (NAC) combineert authenticatie, registratie, profilering en isolatie van toestellen in één centraal beheerd systeem. 
+Een belangrijk onderdeel is het automatisch herkennen van het type toestel. 
+\textcite{Miettinen2017} tonen met IoT Sentinel aan dat het type van een nieuw toestel automatisch geïdentificeerd kan worden op basis van zijn netwerkverkeer, waarna kwetsbare toestellen automatisch geïsoleerd worden. 
+Er bestaan zowel commerciële als opensource-NAC-oplossingen. \textcite{Qureshi2025} vergeleken de opensourceoplossingen OpenNAC, FreeNAC en PacketFence en stelden vast dat PacketFence het best scoorde op het vlak van beveiligingsfuncties.
+
+\begin{table*}[t]
+  \centering
+  \caption{Planning van het onderzoek (2027)}%
+  \label{tab:planning}
+  \small
+  \begin{tabular}{@{}p{0.24\textwidth}p{0.10\textwidth}p{0.14\textwidth}p{0.08\textwidth}p{0.38\textwidth}@{}}
+    \toprule
+    \textbf{Fase} & \textbf{Deelvraag} & \textbf{Periode} & \textbf{Weken} & \textbf{Deliverables} \\
+    \midrule
+    1. Netwerk in kaart brengen & 1, 2 & 01/02--26/02 & 5--8 & Topologie, IP-plan, toesteloverzicht, toegangsmatrix \\
+    2. Risicoanalyse en nulmeting & 3 & 22/02--12/03 & 8--10 & Risicoanalyse, resultaten nulmeting \\
+    3. Eisen en succescriteria & 4 & 08/03--19/03 & 10--11 & Geprioriteerde eisen (MoSCoW), succescriteria \\
+    4. Vergelijkende studie & 5, 6 & 15/03--26/03 & 11--12 & Gewogen beslissingsmatrix \\
+    5. Proof of concept & 7 & 29/03--23/04 & 13--16 & Labo-opstelling, scripts \\
+    6. Evaluatie en advies & 7, hoofdvraag & 19/04--30/04 & 16--17 & Meetresultaten, advies, uitrolplan \\
+    7. Afwerking & -- & 03/05--28/05 & 18--21 & Bachelorproef, poster \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Verschil met dit onderzoek}
+
+De bestaande literatuur behandelt de afzonderlijke technieken uitgebreid, maar vertrekt meestal van een organisatie met een eenduidige identiteitsbron, zoals vaste personeelsleden met een bedrijfsaccount. 
+Bij Syntra Midden-Vlaanderen is de situatie complexer: de gebruikersgroepen zijn divers (cursisten, interne en externe lesgevers, personeel en bezoekers), het netwerk is verspreid over meerdere campussen en er is weinig documentatie. 
+Dit onderzoek gaat na welke combinatie van technieken in deze concrete context de beste balans biedt tussen beveiliging, centraal beheer en haalbaarheid.
 
 %---------- Methodologie ------------------------------------------------------
 \section{Methodologie}%
 \label{sec:methodologie}
 
-Hier beschrijf je hoe je van plan bent het onderzoek te voeren. Welke onderzoekstechniek ga je toepassen om elk van je onderzoeksvragen te beantwoorden? Gebruik je hiervoor literatuurstudie, interviews met belanghebbenden (bv.~voor requirements-analyse), experimenten, simulaties, vergelijkende studie, risico-analyse, PoC, \ldots?
+Het onderzoek verloopt in zeven fasen. Tabel~\ref{tab:planning} geeft een overzicht van de fasen, de deelvragen die ze beantwoorden, de periode en de deliverables.
 
-Valt je onderwerp onder één van de typische soorten bachelorproeven die besproken zijn in de lessen Research Methods (bv.\ vergelijkende studie of risico-analyse)? Zorg er dan ook voor dat we duidelijk de verschillende stappen terug vinden die we verwachten in dit soort onderzoek!
+\paragraph{Fase 1: het netwerk in kaart brengen (deelvragen 1 en 2).} 
+Na schriftelijke toestemming van Syntra Midden-Vlaanderen wordt de huidige situatie onderzocht via semigestructureerde interviews met de IT-dienst, 
+een fysieke rondgang langs netwerkapparatuur, de analyse van configuraties van switches, access points, DHCP en firewall en netwerkdiscovery met \texttt{nmap} en Netdisco of LibreNMS. 
+Ook wordt nagegaan welke identiteitsbronnen per gebruikersgroep beschikbaar zijn.
 
-Vermijd onderzoekstechnieken die geen objectieve, meetbare resultaten kunnen opleveren. Enquêtes, bijvoorbeeld, zijn voor een bachelorproef informatica meestal \textbf{niet geschikt}. De antwoorden zijn eerder meningen dan feiten en in de praktijk blijkt het ook bijzonder moeilijk om voldoende respondenten te vinden. Studenten die een enquête willen voeren, hebben meestal ook geen goede definitie van de populatie, waardoor ook niet kan aangetoond worden dat eventuele resultaten representatief zijn.
+\paragraph{Fase 2: risicoanalyse en nulmeting (deelvraag 3).} 
+De bevindingen worden getoetst aan de CIS Controls~\autocite{CIS2024}, met nadruk op het inventariseren van toestellen en het beheer van de netwerkinfrastructuur. 
+Daarnaast worden vaste testscenario's uitgevoerd, zoals het aansluiten van een onbekend toestel en het vanuit het gastennetwerk benaderen van interne servers. 
+Per scenario wordt objectief gemeten of toegang verkregen wordt, welke subnetten bereikbaar zijn en of, en hoe snel, het toestel opgemerkt wordt.
 
-Uit dit onderdeel moet duidelijk naar voor komen dat je bachelorproef ook technisch voldoen\-de diepgang zal bevatten. Het zou niet kloppen als een bachelorproef informatica ook door bv.\ een student marketing zou kunnen uitgevoerd worden.
+\paragraph{Fase 3: eisen en succescriteria (deelvraag 4).} 
+Samen met de IT-dienst worden de functionele en niet-functionele eisen opgesteld en geprioriteerd volgens de MoSCoW-methode. 
+Hierbij komen onder meer centraal beheer over alle campussen, bestaande hardware, koppeling met identiteitsbronnen, budget, beheerlast en de AVG aan bod. 
+Uit deze eisen worden meetbare succescriteria afgeleid.
 
-Je beschrijft ook al welke tools (hardware, software, diensten, \ldots) je denkt hiervoor te gebruiken of te ontwikkelen.
+\paragraph{Fase 4: vergelijkende studie (deelvragen 5 en 6).} 
+Op basis van literatuur en technische documentatie worden vier à vijf oplossingen vergeleken, bijvoorbeeld een captive portal met registratie, 
+IEEE 802.1X met een RADIUS-server (FreeRADIUS of Microsoft NPS) en dynamische VLAN-toewijzing, een opensource-NAC-oplossing (PacketFence) en een commerciële NAC-oplossing. 
+De oplossingen worden gescoord in een gewogen beslissingsmatrix op basis van de eisen uit fase 3.
 
-Probeer ook een tijdschatting te maken. Hoe lang zal je met elke fase van je onderzoek bezig zijn en wat zijn de concrete \emph{deliverables} in elke fase?
+\paragraph{Fase 5: proof of concept (deelvraag 7).} 
+De best scorende oplossingen worden opgezet in een labo-omgeving met een managed switch, een access point, een firewall (pfSense of OPNsense) en een test-Active Directory. 
+De omgeving wordt gesegmenteerd in VLAN's per gebruikersgroep (personeel, lesgevers, cursisten, gasten, IoT en printers, quarantaine). 
+Om de proefopstelling reproduceerbaar te maken, wordt de configuratie zoveel mogelijk geautomatiseerd met Ansible, en de testscenario's worden uitgevoerd met een zelfgeschreven testscript.
+
+\paragraph{Fase 6: evaluatie en advies (deelvraag 7 en centrale onderzoeksvraag).} 
+Dezelfde testscenario's als in de nulmeting worden opnieuw uitgevoerd, zodat de situatie voor en na objectief vergeleken kan worden. 
+De resultaten worden getoetst aan de succescriteria. 
+Op basis daarvan wordt een oplossing aanbevolen en wordt een uitrolplan voor alle campussen opgesteld.
+
+\paragraph{Fase 7: afwerking.} 
+De bachelorproef, de poster en de verdediging worden afgewerkt.
+
+
 
 %---------- Verwachte resultaten ----------------------------------------------
 \section{Verwacht resultaat, conclusie}%
 \label{sec:verwachte_resultaten}
 
-Hier beschrijf je welke resultaten je verwacht. Als je metingen en simulaties uitvoert, kan je hier al mock-ups maken van de grafieken samen met de verwachte conclusies. Benoem zeker al je assen en de onderdelen van de grafiek die je gaat gebruiken. Dit zorgt ervoor dat je concreet weet welk soort data je moet verzamelen en hoe je die moet meten.
+Verwacht wordt dat de nulmeting bevestigt dat onbekende toestellen vandaag zonder controle toegang krijgen tot het netwerk en dat er geen scheiding is tussen gebruikersgroepen.
 
-Wat heeft de doelgroep van je onderzoek aan het resultaat? Op welke manier zorgt jouw bachelorproef voor een meerwaarde?
+Wat de oplossingen betreft, wordt verwacht dat een captive portal alleen eenvoudig uit te rollen is, maar onvoldoende beveiliging biedt voor personeel en lesgevers. 
+Een volledige NAC-oplossing zal naar verwachting het hoogst scoren op beveiliging en zichtbaarheid, maar ook de grootste beheerlast meebrengen. 
+De verwachting is dat een oplossing op basis van IEEE 802.1X met dynamische VLAN-toewijzing, aangevuld met een captive portal voor gasten, de beste balans biedt. 
 
-Hier beschrijf je wat je verwacht uit je onderzoek, met de motivatie waarom. Het is \textbf{niet} erg indien uit je onderzoek andere resultaten en conclusies vloeien dan dat je hier beschrijft: het is dan juist interessant om te onderzoeken waarom jouw hypothesen niet overeenkomen met de resultaten.
-
+De meerwaarde voor Syntra Midden-Vlaanderen is drievoudig. 
+Ten eerste krijgt de IT-dienst een gedocumenteerd beeld van het huidige netwerk. 
+Ten tweede beschikt de organisatie over een objectieve vergelijking van oplossingen, getest in een opstelling die op haar eigen situatie lijkt. 
+Ten derde krijgt ze een concreet uitrolplan om netwerktoegang op alle campussen veilig en centraal beheerbaar te regelen. 
+Als de resultaten afwijken van de verwachtingen, wordt onderzocht waarom, bijvoorbeeld door beperkingen van de bestaande hardware of van de beschikbare identiteitsbronnen.
